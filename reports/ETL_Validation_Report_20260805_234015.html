@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ETL Validation Report</title>
+<style>
+  :root {
+    --pass: #1e7e34; --fail: #b02a37; --bg: #f5f6f8; --card: #ffffff;
+    --border: #e2e4e8; --text: #222; --muted: #6b7280; --accent: #1f4e78;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+          margin: 0; background: var(--bg); color: var(--text); }
+  header { background: linear-gradient(135deg, #1f4e78, #14365a); color: white; padding: 32px 40px; }
+  header h1 { margin: 0 0 6px 0; font-size: 24px; }
+  header p { margin: 0; opacity: 0.85; font-size: 13px; }
+  .container { padding: 28px 40px 48px; max-width: 1100px; margin: 0 auto; }
+
+  .exec-summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+                    padding: 24px 28px; margin-bottom: 28px; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+  .exec-summary h2 { margin: 0 0 10px 0; font-size: 15px; color: var(--accent);
+                       text-transform: uppercase; letter-spacing: .05em; }
+  .exec-summary p { margin: 0 0 14px 0; font-size: 14px; line-height: 1.6; color: #333; }
+  .exec-summary p:last-child { margin-bottom: 0; }
+
+  .overall-badge { display: inline-block; padding: 6px 16px; border-radius: 999px;
+                     font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .overall-badge.pass { background: #d4edda; color: var(--pass); }
+  .overall-badge.fail { background: #f8d7da; color: var(--fail); }
+
+  .summary { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+           padding: 16px 20px; min-width: 150px; flex: 1; }
+  .card .num { font-size: 30px; font-weight: 700; }
+  .card .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .card.pass .num { color: var(--pass); }
+  .card.fail .num { color: var(--fail); }
+  .card.rate .num { color: var(--accent); }
+
+  .progress-track { background: #e9ecef; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { background: var(--pass); height: 100%; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--card);
+           border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  th { background: var(--accent); color: white; padding: 10px 12px; text-align: left; font-size: 13px; }
+  td { border-top: 1px solid var(--border); padding: 10px 12px; font-size: 13px; vertical-align: top; }
+  tr.pass td.status { color: var(--pass); font-weight: 700; }
+  tr.fail td.status { color: var(--fail); font-weight: 700; }
+  .table-section { margin-bottom: 32px; }
+  .table-section h2 { font-size: 16px; margin: 0 0 10px 0; display: flex; align-items: center; gap: 10px; }
+  .table-section .meta { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: auto; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .badge.pass { background: #d4edda; color: var(--pass); }
+  .badge.fail { background: #f8d7da; color: var(--fail); }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 24px 0 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ETL Validation Report</h1>
+  <p>Generated: 2026-08-05 23:40:15 &nbsp;|&nbsp; Tables validated: 1</p>
+</header>
+<div class="container">
+
+  <div class="exec-summary">
+    <h2>Executive Summary</h2>
+    <span class="overall-badge fail">2 CHECK(S) FAILED</span>
+    <p>
+      This run executed <strong>21 automated validation checks</strong> across
+      <strong>1 table(s)</strong>, covering schema/metadata integrity, record
+      volume, duplicate and null-key detection, referential integrity, data freshness and
+      date-logic sanity, whitespace/format hygiene, and source-to-target reconciliation
+      (both full and incremental sync). 
+    </p>
+    <div class="summary">
+      <div class="card pass"><div class="num">19</div><div class="label">Checks Passed</div></div>
+      <div class="card fail"><div class="num">2</div><div class="label">Checks Failed</div></div>
+      <div class="card rate">
+        <div class="num">90.5%</div>
+        <div class="label">Overall Pass Rate</div>
+        <div class="progress-track"><div class="progress-fill" style="width:90.5%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  
+<div class="table-section">
+  <h2>PPG.DimAdmApplicationTraveller
+    <span class="badge fail">2 FAILED</span>
+    <span class="meta">21 checks &middot; completed in 27.0s</span>
+  </h2>
+  <table>
+    <tr><th>Validation</th><th>Status</th><th>Value</th><th>Remarks</th></tr>
+    <tr class="pass">
+  <td>Metadata Validation</td><td class="status">PASS</td><td>12</td><td>Columns discovered</td>
+</tr>
+<tr class="pass">
+  <td>Record Count</td><td class="status">PASS</td><td>16</td><td>Total records in scope</td>
+</tr>
+<tr class="pass">
+  <td>Minimum Volume Validation</td><td class="status">PASS</td><td>16</td><td>Expected at least 1 row(s) in scope</td>
+</tr>
+<tr class="pass">
+  <td>Duplicate Key Validation</td><td class="status">PASS</td><td>0</td><td>Duplicates on (ApplicationTravellerId, OrganisationId)</td>
+</tr>
+<tr class="pass">
+  <td>Null Check - ApplicantTravellerKey</td><td class="status">PASS</td><td>0</td><td>NULLs in ApplicantTravellerKey</td>
+</tr>
+<tr class="pass">
+  <td>Null Check - ApplicationTravellerId</td><td class="status">PASS</td><td>0</td><td>NULLs in ApplicationTravellerId</td>
+</tr>
+<tr class="pass">
+  <td>Null Check - OrganisationID</td><td class="status">PASS</td><td>0</td><td>NULLs in OrganisationID</td>
+</tr>
+<tr class="pass">
+  <td>Null Check - IngestionDate</td><td class="status">PASS</td><td>0</td><td>NULLs in IngestionDate</td>
+</tr>
+<tr class="pass">
+  <td>Null Check - LastUpdatedDate</td><td class="status">PASS</td><td>0</td><td>NULLs in LastUpdatedDate</td>
+</tr>
+<tr class="pass">
+  <td>Whitespace Validation - TravellerType</td><td class="status">PASS</td><td>0</td><td>Untrimmed values in TravellerType</td>
+</tr>
+<tr class="pass">
+  <td>Whitespace Validation - TravellerSource</td><td class="status">PASS</td><td>0</td><td>Untrimmed values in TravellerSource</td>
+</tr>
+<tr class="pass">
+  <td>Latest Record Validation</td><td class="status">PASS</td><td>2026-07-27 09:31:15.920000</td><td>MAX(LastUpdatedDate)</td>
+</tr>
+<tr class="fail">
+  <td>Data Freshness</td><td class="status">FAIL</td><td>9</td><td>Threshold=1 day(s)</td>
+</tr>
+<tr class="pass">
+  <td>Date Integrity Validation</td><td class="status">PASS</td><td>0</td><td>IngestionDate should not exceed LastUpdatedDate</td>
+</tr>
+<tr class="pass">
+  <td>Future Date Validation</td><td class="status">PASS</td><td>0</td><td>Future values in LastUpdatedDate</td>
+</tr>
+<tr class="pass">
+  <td>Boolean Validation - IsDeleted</td><td class="status">PASS</td><td>0</td><td>Only 0/1 values expected</td>
+</tr>
+<tr class="pass">
+  <td>Not-Null Validation - LineageId</td><td class="status">PASS</td><td>0</td><td>LineageId should not be NULL</td>
+</tr>
+<tr class="pass">
+  <td>Source vs Target Count Validation (scoped)</td><td class="status">PASS</td><td>Source=16, Target=16</td><td>Scoped record count comparison</td>
+</tr>
+<tr class="fail">
+  <td>Full Sync Validation (whole table)</td><td class="status">FAIL</td><td>Source=83, Target=33</td><td>Unscoped total record counts</td>
+</tr>
+<tr class="pass">
+  <td>Traveller ID Consistency (source vs target join)</td><td class="status">PASS</td><td>0</td><td>ApplicationExternalId in source should match ApplicationTravellerId in target for joined rows</td>
+</tr>
+<tr class="pass">
+  <td>Partial Sync Validation</td><td class="status">PASS</td><td>SourceInc=0, TargetInc=0</td><td>Previous Source=83, Previous Target=33</td>
+</tr>
+  </table>
+</div>
+
+</div>
+<footer>Generated automatically by the ETL Validation Framework - no manual steps required.</footer>
+</body>
+</html>

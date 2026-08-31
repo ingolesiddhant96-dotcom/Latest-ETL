@@ -1,0 +1,51 @@
+{
+  "connection": {
+    "server": "paz-qa-ins-sqlds.database.windows.net",
+    "database": "paz-qa-ins-sqldb",
+    "user": "siddhant.ingole@parentpay.com",
+    "auth": "ActiveDirectoryInteractive"
+  },
+  "checkpoint_dir": "checkpoints",
+  "report_dir": "reports",
+  "freshness_threshold_days": 1,
+  "tables": [
+    {
+      "name": "DimAdmApplicationTraveller",
+      "schema": "PPG",
+      "primary_keys": ["ApplicationTravellerId", "OrganisationId"],
+      "soft_delete_column": "IsDeleted",
+      "min_expected_rows": 1,
+      "mandatory_columns": [
+        "ApplicantTravellerKey",
+        "ApplicationTravellerId",
+        "OrganisationID",
+        "IngestionDate",
+        "LastUpdatedDate"
+      ],
+      "not_null_columns": ["LineageId"],
+      "boolean_columns": ["IsDeleted"],
+      "trimmed_columns": ["TravellerType", "TravellerSource"],
+      "date_columns": {
+        "ingestion": "IngestionDate",
+        "last_updated": "LastUpdatedDate"
+      },
+      "org_filter": {
+        "source_column": "OrganisationExternalId",
+        "target_column": "OrganisationId",
+        "value": "6FAD8C93-5281-40B4-9051-A4B514743397"
+      },
+      "source": {
+        "schema": "PPGLanding",
+        "table": "ApplicantTraveller"
+      },
+      "custom_checks": [
+        {
+          "name": "Traveller ID Consistency (source vs target join)",
+          "expect": "empty",
+          "remarks": "ApplicationExternalId in source should match ApplicationTravellerId in target for joined rows",
+          "query": "SELECT s.OrganisationExternalID, s.ApplicationExternalId, t.TravellerType, t.TravellerSource FROM PPGLanding.ApplicantTraveller s INNER JOIN PPG.DimAdmApplicationTraveller t ON TRY_CONVERT(uniqueidentifier, s.ApplicationExternalId) = t.ApplicationTravellerId AND TRY_CONVERT(uniqueidentifier, s.OrganisationExternalID) = t.OrganisationID WHERE COALESCE(CONVERT(varchar(36), s.ApplicationExternalId), '') <> COALESCE(CONVERT(varchar(36), t.ApplicationTravellerId), '')"
+        }
+      ]
+    }
+  ]
+}
